@@ -1,7 +1,13 @@
 output "vpc-id" {
-    valve = aws_vpc.main.id
+    value = aws_vpc.main.id
 }
 
 output "IGW-id" {
-    valve = aws_internet_gateway.main.id
+    value = aws_internet_gateway.main.id
 }
+
+output "subnet_public" {
+    type = list(string)
+    value = aws_subnet.public[*].id
+}
+

@@ -26,6 +26,6 @@ resource "aws_subnet" "public" {
 
   tags = merge (
     var.public_subnet_tags,
-    local.common_name
+    local.common_tags
   )
 }
