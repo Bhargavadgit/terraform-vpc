@@ -29,3 +29,15 @@ resource "aws_subnet" "public" {
     local.common_tags
   )
 }
+
+resource "aws_subnet" "private" {
+  count = length(var.private_subnet_cidrs)
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.private_subnet_cidrs[count.index]
+  availability_zone = var.private_az_names[count.index]
+
+  tags = merge (
+    var.private_subnet_tags,
+    local.common_tags
+  )
+}
