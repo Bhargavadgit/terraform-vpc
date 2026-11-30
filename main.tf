@@ -26,7 +26,10 @@ resource "aws_subnet" "public" {
 
   tags = merge (
     var.public_subnet_tags,
-    local.common_tags
+    local.common_tags,
+    {
+      Name = "${var.project}-${var.environment}-public-${split("-",var.private_az_names[count.index])[2]}"
+    }
   )
 }
 
@@ -38,6 +41,31 @@ resource "aws_subnet" "private" {
 
   tags = merge (
     var.private_subnet_tags,
-    local.common_tags
+    local.common_tags,
+    {
+      Name = "${var.project}-${var.environment}-Private-${split("-",var.private_az_names[count.index])[2]}"
+    }
   )
+}
+
+resource "aws_subnet" "database" {
+  count = length(var.database_subnet_cidrs)
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = var.database_subnet_cidrs[count.index]
+  availability_zone = var.database_az_names[count.index]
+
+  tags = merge (
+    var.database_subnet_tags,
+    local.common_tags,
+    {
+      Name = "${var.project}-${var.environment}-database-${split("-",var.private_az_names[count.index])[2]}"
+    }
+  )
+}
+
+resource "aws_db_subnet_group" "db_subnet" {
+  name       = "db_subnet"
+  subnet_ids = aws_subnet.database[*].id
+
+  tags = local.common_tags
 }

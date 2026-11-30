@@ -1,9 +1,16 @@
 locals {
     common_name = "${var.project}-${var.environment}"
     common_tags = {
-        project = "var.project"
-        environment = "var.environment"
-        terraform = "true"
+        Project = var.project
+        Environment = var.environment
+        Terraform = "true"
     }
     Name = local.common_name
 }
+
+
+# string
+# number
+# boolean
+# map
+# list
