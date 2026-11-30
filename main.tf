@@ -69,3 +69,39 @@ resource "aws_db_subnet_group" "db_subnet" {
 
   tags = local.common_tags
 }
+
+resource "aws_route_table" "public_RT" {
+  vpc_id = aws_vpc.main.id
+
+  tags = merge (
+    var.pub_RT_tags,
+    local.common_tags,
+    {
+      Name = "${var.project}-${var.environment}-public_route_table"
+    }
+  )
+}
+
+resource "aws_route_table" "private_RT" {
+  vpc_id = aws_vpc.main.id
+
+  tags = merge (
+    var.pri_RT_tags,
+    local.common_tags,
+    {
+      Name = "${var.project}-${var.environment}-private_route_table"
+    }
+  )
+}
+
+resource "aws_route_table" "database_RT" {
+  vpc_id = aws_vpc.main.id
+
+  tags = merge (
+    var.db_RT_tags,
+    local.common_tags,
+    {
+      Name = "${var.project}-${var.environment}-database_route_table"
+    }
+  )
+}

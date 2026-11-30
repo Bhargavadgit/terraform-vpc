@@ -65,3 +65,20 @@ variable "database_az_names" {
     type = list 
     default = ["us-east-1a", "us-east-1b"]
 }   
+
+variable "pub_RT_tags" {
+   type = map
+    default = {} 
+}  
+
+variable "pri_RT_tags" {
+   type = map
+    default = {} 
+}  
+
+
+
+variable "db_RT_tags" {
+   type = map
+    default = {} 
+}
